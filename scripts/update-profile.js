@@ -3,7 +3,7 @@ const path = require('path');
 
 const repoFullName = process.env.GITHUB_REPOSITORY || 'Ads4331X/Ads4331X';
 const username = process.env.PROFILE_USERNAME || repoFullName.split('/')[0] || 'Ads4331X';
-const token = process.env.PROFILE_READ_TOKEN || process.env.GITHUB_TOKEN;
+const token = (process.env.PROFILE_READ_TOKEN || '').trim();
 const apiBase = (process.env.GITHUB_API_URL || 'https://api.github.com').replace(/\/$/, '');
 const perPage = 100;
 const maxPages = 10;
@@ -179,7 +179,9 @@ async function main() {
     ? '/user/repos?affiliation=owner&sort=updated&direction=desc'
     : `/users/${encodeURIComponent(username)}/repos?sort=updated&direction=desc`;
 
-  const repositories = (await fetchAll(endpoint)).filter((repo) => repo.full_name !== repoFullName);
+  const repositories = (await fetchAll(endpoint)).filter(
+    (repo) => repo.full_name.toLowerCase() !== repoFullName.toLowerCase()
+  );
   const languageResults = await mapWithConcurrency(repositories, 5, async (repo) => {
     try {
       return await request(`/repos/${encodeURIComponent(repo.full_name)}/languages`);

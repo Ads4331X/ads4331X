@@ -23,7 +23,6 @@ jobs:
       - name: Generate profile stats
         env:
           PROFILE_READ_TOKEN: ${{ secrets.PROFILE_READ_TOKEN }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: node scripts/update-profile.js
 
