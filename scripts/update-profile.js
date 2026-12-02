@@ -7,9 +7,13 @@ const token = (process.env.PROFILE_READ_TOKEN || '').trim();
 const apiBase = (process.env.GITHUB_API_URL || 'https://api.github.com').replace(/\/$/, '');
 const perPage = 100;
 const maxPages = 10;
-const featuredLimit = 10;
+const featuredLimit = 6;
 const languageLimit = 8;
-const topicLimit = 12;
+const topicLimit = 18;
+const externalRepos = new Set(['surf', 'expo']);
+const fallbackDescriptions = {
+  surf: 'Forked Surf experiment for bringing the modern web to older iOS devices.'
+};
 const startMarker = '<!-- PROFILE-STATS:START -->';
 const endMarker = '<!-- PROFILE-STATS:END -->';
 
@@ -69,6 +73,10 @@ async function mapWithConcurrency(items, limit, mapper) {
   return results;
 }
 
+function repoPath(fullName) {
+  return fullName.split('/').map(encodeURIComponent).join('/');
+}
+
 function cleanText(value) {
   return String(value || '')
     .replace(/\r?\n/g, ' ')
@@ -80,7 +88,29 @@ function formatNumber(value) {
   return new Intl.NumberFormat('en-US').format(value);
 }
 
-function collectStats(repositories, languageResults) {
+function isExternal(repo) {
+  return repo.fork || externalRepos.has(repo.name.toLowerCase());
+}
+
+function repoDescription(repo) {
+  return cleanText(repo.description) || fallbackDescriptions[repo.name.toLowerCase()] || 'Personal project.';
+}
+
+function repoStack(repo) {
+  const topics = (repo.topics || []).slice(0, 4);
+  if (topics.length > 0) {
+    return topics.map((topic) => `\`${cleanText(topic)}\``).join(' ');
+  }
+
+  return repo.language ? `\`${cleanText(repo.language)}\`` : '-';
+}
+
+function shareBar(percentage) {
+  const filled = Math.max(0, Math.min(20, Math.round(percentage / 5)));
+  return `${'█'.repeat(filled)}${'░'.repeat(20 - filled)}`;
+}
+
+function collectStats(repositories, languageResults, followers) {
   const languageBytes = new Map();
   const topicCounts = new Map();
 
@@ -100,6 +130,7 @@ function collectStats(repositories, languageResults) {
     repositoryCount: repositories.length,
     stars: repositories.reduce((sum, repo) => sum + (repo.stargazers_count || 0), 0),
     forks: repositories.reduce((sum, repo) => sum + (repo.forks_count || 0), 0),
+    followers,
     languages: [...languageBytes.entries()]
       .sort((a, b) => b[1] - a[1])
       .slice(0, languageLimit),
@@ -111,49 +142,76 @@ function collectStats(repositories, languageResults) {
 }
 
 function renderSection(repositories, stats) {
-  const lines = ['## GitHub activity', ''];
+  const ownRepositories = repositories.filter((repo) => !isExternal(repo));
+  const featured = [...ownRepositories]
+    .sort((a, b) => (b.stargazers_count || 0) - (a.stargazers_count || 0) || new Date(b.pushed_at) - new Date(a.pushed_at))
+    .slice(0, featuredLimit);
+  const sortedRepositories = [...repositories].sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at));
+  const lines = [];
 
-  lines.push('| Repositories | Stars | Forks |');
-  lines.push('| ---: | ---: | ---: |');
-  lines.push(`| ${formatNumber(stats.repositoryCount)} | ${formatNumber(stats.stars)} | ${formatNumber(stats.forks)} |`);
+  lines.push('## GitHub snapshot');
+  lines.push('');
+  lines.push('| Repositories | Stars | Forks | Followers |');
+  lines.push('| :---: | :---: | :---: | :---: |');
+  lines.push(`| **${formatNumber(stats.repositoryCount)}** | **${formatNumber(stats.stars)}** | **${formatNumber(stats.forks)}** | **${formatNumber(stats.followers)}** |`);
   lines.push('');
 
-  lines.push('### Top languages');
+  lines.push('### Most used languages');
   lines.push('');
 
   if (stats.languages.length === 0) {
-    lines.push('No language data available yet.');
+    lines.push('Language data will appear after the next successful run.');
   } else {
+    lines.push('| Language | Share |');
+    lines.push('| --- | --- |');
+
     for (const [language, bytes] of stats.languages) {
-      const percentage = stats.totalLanguageBytes ? ((bytes / stats.totalLanguageBytes) * 100).toFixed(1) : '0.0';
-      lines.push(`- ${language} - ${percentage}%`);
+      const percentage = stats.totalLanguageBytes ? (bytes / stats.totalLanguageBytes) * 100 : 0;
+      lines.push(`| ${cleanText(language)} | \`${shareBar(percentage)}\` ${percentage.toFixed(1)}% |`);
     }
   }
 
   lines.push('');
   lines.push('### Technologies and topics');
   lines.push('');
-  lines.push(stats.topics.length ? stats.topics.map(([topic]) => `\`${topic}\``).join(' ') : 'No topics added yet.');
-  lines.push('');
-  lines.push('### Recently updated repositories');
-  lines.push('');
 
-  if (repositories.length === 0) {
-    lines.push('No repositories found.');
+  if (stats.topics.length === 0) {
+    lines.push('Topics will appear after the next successful run.');
   } else {
-    lines.push('| Repository | Description | Language | Stars | Forks |');
-    lines.push('| --- | --- | --- | ---: | ---: |');
+    lines.push(stats.topics.map(([topic, count]) => `\`${cleanText(topic)}\` ×${count}`).join(' '));
+  }
 
-    for (const repo of repositories.slice(0, featuredLimit)) {
-      const name = `[${cleanText(repo.name)}](${repo.html_url})`;
-      const description = cleanText(repo.description) || '-';
-      const language = repo.language || '-';
-      lines.push(`| ${name} | ${description} | ${language} | ${formatNumber(repo.stargazers_count || 0)} | ${formatNumber(repo.forks_count || 0)} |`);
+  lines.push('');
+  lines.push('### Featured projects');
+  lines.push('');
+
+  if (featured.length === 0) {
+    lines.push('No projects found yet.');
+  } else {
+    lines.push('| Project | Description | Stack |');
+    lines.push('| --- | --- | --- |');
+
+    for (const repo of featured) {
+      lines.push(`| **[${cleanText(repo.name)}](${repo.html_url})** | ${repoDescription(repo)} | ${repoStack(repo)} |`);
     }
   }
 
   lines.push('');
-  lines.push(`_Last updated ${new Date().toISOString().slice(0, 10)}._`);
+  lines.push('<details>');
+  lines.push(`<summary><strong>Browse all ${formatNumber(repositories.length)} repositories</strong></summary>`);
+  lines.push('');
+  lines.push('| Repository | Description | Stack | Stars |');
+  lines.push('| --- | --- | --- | ---: |');
+
+  for (const repo of sortedRepositories) {
+    const name = isExternal(repo) ? `${cleanText(repo.name)} (fork)` : cleanText(repo.name);
+    lines.push(`| [${name}](${repo.html_url}) | ${repoDescription(repo)} | ${repoStack(repo)} | ${formatNumber(repo.stargazers_count || 0)} |`);
+  }
+
+  lines.push('');
+  lines.push('</details>');
+  lines.push('');
+  lines.push(`_Updated automatically by [GitHub Actions](https://github.com/${repoFullName}/actions/workflows/update-profile.yml) on ${new Date().toISOString().slice(0, 10)}._`);
   return lines.join('\n');
 }
 
@@ -179,25 +237,34 @@ async function main() {
     ? '/user/repos?affiliation=owner&sort=updated&direction=desc'
     : `/users/${encodeURIComponent(username)}/repos?sort=updated&direction=desc`;
 
-  const repositories = (await fetchAll(endpoint)).filter(
+  const allRepositories = (await fetchAll(endpoint)).filter(
     (repo) => repo.full_name.toLowerCase() !== repoFullName.toLowerCase()
   );
-  const languageResults = await mapWithConcurrency(repositories, 5, async (repo) => {
+  const ownRepositories = allRepositories.filter((repo) => !isExternal(repo));
+  const languageResults = await mapWithConcurrency(ownRepositories, 5, async (repo) => {
     try {
-      return await request(`/repos/${encodeURIComponent(repo.full_name)}/languages`);
+      return await request(`/repos/${repoPath(repo.full_name)}/languages`);
     } catch (error) {
       console.warn(`Skipping language data for ${repo.full_name}: ${error.message}`);
       return {};
     }
   });
 
-  const stats = collectStats(repositories, languageResults);
-  const section = renderSection(repositories, stats);
+  let followers = 0;
+  try {
+    const profile = await request(`/users/${encodeURIComponent(username)}`);
+    followers = profile.followers || 0;
+  } catch (error) {
+    console.warn(`Skipping follower count: ${error.message}`);
+  }
+
+  const stats = collectStats(ownRepositories, languageResults, followers);
+  const section = renderSection(allRepositories, stats);
   const readmePath = path.join(process.cwd(), 'README.md');
   const readme = fs.existsSync(readmePath) ? fs.readFileSync(readmePath, 'utf8') : `# ${username}\n`;
 
   fs.writeFileSync(readmePath, updateReadme(readme, section), 'utf8');
-  console.log(`Updated README.md with ${stats.repositoryCount} repositories.`);
+  console.log(`Updated README.md with ${stats.repositoryCount} original repositories and ${allRepositories.length} total.`);
 }
 
 main().catch((error) => {
