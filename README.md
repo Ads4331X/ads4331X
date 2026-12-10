@@ -25,14 +25,14 @@ I enjoy building practical products end to end: real-time chat apps, e-commerce 
 
 | Language | Share |
 | --- | --- |
-| TypeScript | `████████████████░░░░` 77.9% |
-| JavaScript | `██░░░░░░░░░░░░░░░░░░` 12.4% |
-| HTML | `█░░░░░░░░░░░░░░░░░░░` 4.4% |
-| Python | `░░░░░░░░░░░░░░░░░░░░` 2.3% |
+| TypeScript | `████████████████░░░░` 78.4% |
+| JavaScript | `██░░░░░░░░░░░░░░░░░░` 11.9% |
+| HTML | `█░░░░░░░░░░░░░░░░░░░` 4.2% |
+| Python | `░░░░░░░░░░░░░░░░░░░░` 2.2% |
 | CSS | `░░░░░░░░░░░░░░░░░░░░` 1.0% |
 | PHP | `░░░░░░░░░░░░░░░░░░░░` 1.0% |
 | C++ | `░░░░░░░░░░░░░░░░░░░░` 0.6% |
-| Shell | `░░░░░░░░░░░░░░░░░░░░` 0.3% |
+| PLpgSQL | `░░░░░░░░░░░░░░░░░░░░` 0.3% |
 
 ### Technologies and topics
 
@@ -54,6 +54,7 @@ I enjoy building practical products end to end: real-time chat apps, e-commerce 
 
 | Repository | Description | Stack | Stars |
 | --- | --- | --- | ---: |
+| [rent](https://github.com/Ads4331X/rent) | Expo rental app with Supabase auth and offline SQLite storage. | `expo` `react-native` `sqlite` `supabase` | 0 |
 | [Swiftchat_backend](https://github.com/Ads4331X/Swiftchat_backend) | Express, Prisma, and MySQL backend for the SwiftChat real-time messaging app. | `backend` `express` `mysql` `nodejs` | 1 |
 | [Swiftchat](https://github.com/Ads4331X/Swiftchat) | Cross-platform real-time chat app built with Expo and React Native. | `chat-app` `expo` `react-native` `socket-io` | 1 |
 | [CodeAlpha_RealTimeCommunicationApp](https://github.com/Ads4331X/CodeAlpha_RealTimeCommunicationApp) | Full-stack real-time chat app with WebRTC voice and video calling. | `chat-app` `nodejs` `react-native` `socket-io` | 0 |
@@ -63,7 +64,6 @@ I enjoy building practical products end to end: real-time chat apps, e-commerce 
 | [surf (fork)](https://github.com/Ads4331X/surf) | Forked Surf experiment for bringing the modern web to older iOS devices. | `Go` | 0 |
 | [expo (fork)](https://github.com/Ads4331X/expo) | An open-source framework for making universal native apps with React. Expo runs on Android, iOS, and the web. | - | 0 |
 | [fruit-ninja](https://github.com/Ads4331X/fruit-ninja) | Physics-based Fruit Ninja clone built with Phaser 4, React, and TypeScript. | `game-development` `phaser` `react` `typescript` | 1 |
-| [rent](https://github.com/Ads4331X/rent) | Expo rental app with Supabase auth and offline SQLite storage. | `expo` `react-native` `sqlite` `supabase` | 0 |
 | [FIS](https://github.com/Ads4331X/FIS) | Responsive school website for Fairyland Secondary School built with React and Material UI. | `material-ui` `react` `school-website` `typescript` | 1 |
 | [Game](https://github.com/Ads4331X/Game) | Phaser 4 game prototype built with TypeScript and Vite. | `game-development` `phaser` `typescript` `vite` | 0 |
 | [newAi](https://github.com/Ads4331X/newAi) | Miku AI desktop assistant with voice interaction, Live2D avatar, and system control. | `ai` `desktop-app` `ollama` `python` | 1 |
@@ -91,5 +91,5 @@ I enjoy building practical products end to end: real-time chat apps, e-commerce 
 
 </details>
 
-_Updated automatically by [GitHub Actions](https://github.com/Ads4331X/ads4331X/actions/workflows/update-profile.yml) on 2026-12-09._
+_Updated automatically by [GitHub Actions](https://github.com/Ads4331X/ads4331X/actions/workflows/update-profile.yml) on 2026-12-10._
 <!-- PROFILE-STATS:END -->
