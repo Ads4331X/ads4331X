@@ -19,11 +19,20 @@ I enjoy building practical products end to end: real-time chat apps, e-commerce 
 
 | Repositories | Stars | Forks | Followers |
 | :---: | :---: | :---: | :---: |
-| **32** | **7** | **0** | **0** |
+| **32** | **7** | **0** | **2** |
 
 ### Most used languages
 
-Language data will appear after the next successful run.
+| Language | Share |
+| --- | --- |
+| TypeScript | `████████████████░░░░` 78.4% |
+| JavaScript | `██░░░░░░░░░░░░░░░░░░` 11.9% |
+| HTML | `█░░░░░░░░░░░░░░░░░░░` 4.2% |
+| Python | `░░░░░░░░░░░░░░░░░░░░` 2.2% |
+| CSS | `░░░░░░░░░░░░░░░░░░░░` 1.0% |
+| PHP | `░░░░░░░░░░░░░░░░░░░░` 1.0% |
+| C++ | `░░░░░░░░░░░░░░░░░░░░` 0.6% |
+| PLpgSQL | `░░░░░░░░░░░░░░░░░░░░` 0.3% |
 
 ### Technologies and topics
 
@@ -82,5 +91,5 @@ Language data will appear after the next successful run.
 
 </details>
 
-_Updated automatically by [GitHub Actions](https://github.com/Ads4331X/ads4331X/actions/workflows/update-profile.yml) on 2026-12-17._
+_Updated automatically by [GitHub Actions](https://github.com/Ads4331X/ads4331X/actions/workflows/update-profile.yml) on 2026-12-18._
 <!-- PROFILE-STATS:END -->
