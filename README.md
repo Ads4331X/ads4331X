@@ -42,18 +42,19 @@ I enjoy building practical products end to end: real-time chat apps, e-commerce 
 
 | Project | Description | Stack |
 | --- | --- | --- |
+| **[newAi](https://github.com/Ads4331X/newAi)** | Miku AI desktop assistant with voice interaction, Live2D avatar, and system control. | `ai` `desktop-app` `ollama` `python` |
 | **[Swiftchat_backend](https://github.com/Ads4331X/Swiftchat_backend)** | Express, Prisma, and MySQL backend for the SwiftChat real-time messaging app. | `backend` `express` `mysql` `nodejs` |
 | **[Swiftchat](https://github.com/Ads4331X/Swiftchat)** | Cross-platform real-time chat app built with Expo and React Native. | `chat-app` `expo` `react-native` `socket-io` |
 | **[Jwelery_backend](https://github.com/Ads4331X/Jwelery_backend)** | Express and Prisma API for the Jwelery e-commerce store. | `api` `express` `mysql` `nodejs` |
 | **[Jwelery](https://github.com/Ads4331X/Jwelery)** | Jewelry e-commerce storefront and admin dashboard built with React and TypeScript. | `ecommerce` `react` `typescript` `vite` |
 | **[fruit-ninja](https://github.com/Ads4331X/fruit-ninja)** | Physics-based Fruit Ninja clone built with Phaser 4, React, and TypeScript. | `game-development` `phaser` `react` `typescript` |
-| **[FIS](https://github.com/Ads4331X/FIS)** | Responsive school website for Fairyland Secondary School built with React and Material UI. | `material-ui` `react` `school-website` `typescript` |
 
 <details>
 <summary><strong>Browse all 34 repositories</strong></summary>
 
 | Repository | Description | Stack | Stars |
 | --- | --- | --- | ---: |
+| [newAi](https://github.com/Ads4331X/newAi) | Miku AI desktop assistant with voice interaction, Live2D avatar, and system control. | `ai` `desktop-app` `ollama` `python` | 1 |
 | [rent](https://github.com/Ads4331X/rent) | Expo rental app with Supabase auth and offline SQLite storage. | `expo` `react-native` `sqlite` `supabase` | 0 |
 | [Swiftchat_backend](https://github.com/Ads4331X/Swiftchat_backend) | Express, Prisma, and MySQL backend for the SwiftChat real-time messaging app. | `backend` `express` `mysql` `nodejs` | 1 |
 | [Swiftchat](https://github.com/Ads4331X/Swiftchat) | Cross-platform real-time chat app built with Expo and React Native. | `chat-app` `expo` `react-native` `socket-io` | 1 |
@@ -66,7 +67,6 @@ I enjoy building practical products end to end: real-time chat apps, e-commerce 
 | [fruit-ninja](https://github.com/Ads4331X/fruit-ninja) | Physics-based Fruit Ninja clone built with Phaser 4, React, and TypeScript. | `game-development` `phaser` `react` `typescript` | 1 |
 | [FIS](https://github.com/Ads4331X/FIS) | Responsive school website for Fairyland Secondary School built with React and Material UI. | `material-ui` `react` `school-website` `typescript` | 1 |
 | [Game](https://github.com/Ads4331X/Game) | Phaser 4 game prototype built with TypeScript and Vite. | `game-development` `phaser` `typescript` `vite` | 0 |
-| [newAi](https://github.com/Ads4331X/newAi) | Miku AI desktop assistant with voice interaction, Live2D avatar, and system control. | `ai` `desktop-app` `ollama` `python` | 1 |
 | [tryweb](https://github.com/Ads4331X/tryweb) | React and Material UI web experiment built with Vite. | `javascript` `material-ui` `react` `vite` | 0 |
 | [student-management-system](https://github.com/Ads4331X/student-management-system) | Command-line student management system in Python with CSV storage and analytics charts. | `cli` `data-analysis` `matplotlib` `pandas` | 0 |
 | [itassessement2026](https://github.com/Ads4331X/itassessement2026) | Personal portfolio website built with HTML, CSS, and JavaScript. | `css` `html` `javascript` `portfolio` | 0 |
@@ -91,5 +91,5 @@ I enjoy building practical products end to end: real-time chat apps, e-commerce 
 
 </details>
 
-_Updated automatically by [GitHub Actions](https://github.com/Ads4331X/ads4331X/actions/workflows/update-profile.yml) on 2026-12-19._
+_Updated automatically by [GitHub Actions](https://github.com/Ads4331X/ads4331X/actions/workflows/update-profile.yml) on 2026-12-20._
 <!-- PROFILE-STATS:END -->
