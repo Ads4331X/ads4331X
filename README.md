@@ -54,8 +54,8 @@ I enjoy building practical products end to end: real-time chat apps, e-commerce 
 
 | Repository | Description | Stack | Stars |
 | --- | --- | --- | ---: |
-| [newAi](https://github.com/Ads4331X/newAi) | Miku AI desktop assistant with voice interaction, Live2D avatar, and system control. | `ai` `desktop-app` `ollama` `python` | 1 |
 | [rent](https://github.com/Ads4331X/rent) | Expo rental app with Supabase auth and offline SQLite storage. | `expo` `react-native` `sqlite` `supabase` | 0 |
+| [newAi](https://github.com/Ads4331X/newAi) | Miku AI desktop assistant with voice interaction, Live2D avatar, and system control. | `ai` `desktop-app` `ollama` `python` | 1 |
 | [Swiftchat_backend](https://github.com/Ads4331X/Swiftchat_backend) | Express, Prisma, and MySQL backend for the SwiftChat real-time messaging app. | `backend` `express` `mysql` `nodejs` | 1 |
 | [Swiftchat](https://github.com/Ads4331X/Swiftchat) | Cross-platform real-time chat app built with Expo and React Native. | `chat-app` `expo` `react-native` `socket-io` | 1 |
 | [CodeAlpha_RealTimeCommunicationApp](https://github.com/Ads4331X/CodeAlpha_RealTimeCommunicationApp) | Full-stack real-time chat app with WebRTC voice and video calling. | `chat-app` `nodejs` `react-native` `socket-io` | 0 |
@@ -91,5 +91,5 @@ I enjoy building practical products end to end: real-time chat apps, e-commerce 
 
 </details>
 
-_Updated automatically by [GitHub Actions](https://github.com/Ads4331X/ads4331X/actions/workflows/update-profile.yml) on 2026-12-21._
+_Updated automatically by [GitHub Actions](https://github.com/Ads4331X/ads4331X/actions/workflows/update-profile.yml) on 2026-12-22._
 <!-- PROFILE-STATS:END -->
